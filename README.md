@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Quality Audit Academy
 
-## Getting Started
+Companion web app for the **AI-Powered Quality Auditing & Assurance** programme (10-hour + 6-hour tracks, 03–11 Dec 2026).
+Participants keep using it after the workshop: lessons, infographics, use cases, prompts, templates, a defect analytics lab and a BYOK Groq AI assistant.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What's inside
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | What it does |
+|---|---|
+| `/` | Programme overview, 7-day journey, hours chart, progress ring |
+| `/days/1` … `/days/7` | Modules & topics, takeaways, infographics, hands-on labs, industry use cases, resources, "implement next" |
+| `/use-cases` | All 21 industry scenarios, filter by industry/day |
+| `/prompts` | 23 audit prompts — copy, preview, download as Markdown, or open in the assistant |
+| `/lab` | Upload a defect CSV (Jira / Azure DevOps / Excel export) → KPIs, charts, data-quality checks, AI insights |
+| `/toolkit` | Findings register, risk register, action tracker, issue log (CSV) + handover pack, report, agent instructions, evidence card (MD) + interactive lifecycle checklist |
+| `/resources` | Curated courses, standards, docs + searchable glossary |
+| `/assistant` | Groq chat with 6 modes (QA Coach, Requirement Reviewer, Code Explainer, Test Evidence Reviewer, Report Writer, Quality Review Agent); `?day=N` adds that day's syllabus as context, `?prompt=id` preloads a library prompt |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+All content is plain TypeScript data — no CMS needed:
 
-To learn more about Next.js, take a look at the following resources:
+- `src/data/days.ts` — days, modules, topics, infographics, labs, use cases, resources
+- `src/data/prompts.ts` — prompt library
+- `src/data/toolkit.ts` — downloadable templates and the lifecycle checklist
+- `src/data/glossary.ts` — glossary terms
+- `src/data/sample-defects.ts` — synthetic practice data (contains deliberate data-quality problems)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Infographics are declared as data (`flow`, `wheel`, `cycle`, `compare`, `pyramid`, `matrix`) and rendered by `src/components/infographics/Infographic.tsx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## AI assistant (BYOK Groq)
 
-## Deploy on Vercel
+- Each participant creates a free key at <https://console.groq.com/keys> and pastes it into **AI settings**.
+- The key is stored in the participant's browser (localStorage) and sent per request to `/api/chat`, which streams from Groq. The server never stores or logs it.
+- The model list is fetched live from Groq for that key, so new Groq models appear automatically.
+- The Analytics Lab sends only aggregated metrics to the AI — never raw rows.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (permanent access)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Recommended: **Vercel** (free tier is enough).
+
+1. Push this folder to a GitHub repository.
+2. Import it at <https://vercel.com/new> → Deploy. No environment variables are needed (keys are BYOK).
+3. Share the URL with participants. Add a custom domain if you like.
+
+Alternatives: Netlify, Render, Azure Static Web Apps + Functions, or any Node host (`npm run build && npm start`). The `/api/*` routes need a Node runtime, so a pure static export won't work.
+
+## Before each cohort
+
+- Click through `/resources` and the day pages to confirm external links still work.
+- Update dates/times in `src/data/days.ts`.
+- AgentVerse is referenced as the organisation's in-house platform; no link is included.
+
+## Tech stack
+
+Next.js 16 (App Router, React 19) · TypeScript · Tailwind CSS v4 · Recharts (data charts) · Motion (animation) · Lucide icons · PapaParse (CSV) · react-markdown + remark-gfm · Groq OpenAI-compatible API.

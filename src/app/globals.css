@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg: #fbfaff;
+  --ink: #1b1530;
+  --ink-2: #5b5675;
+  --line: #e9e5f5;
+
+  /* Validated categorical chart palette (light surface) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --surface-1: #ffffff;
+  /* Severity status palette — always paired with a text label */
+  --sev-critical: #dc3c3d;
+  --sev-high: #f18a59;
+  --sev-medium: #fbb315;
+  --sev-low: #84b9f3;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Soft colourful backdrop */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 30rem at 0% 0%, rgb(168 85 247 / 0.13), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 10%, rgb(14 165 233 / 0.12), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 100%, rgb(244 63 94 / 0.09), transparent 60%),
+    radial-gradient(30rem 24rem at 90% 80%, rgb(16 185 129 / 0.1), transparent 60%);
+}
+
+@utility card {
+  @apply rounded-3xl border border-[var(--line)] bg-white/80 shadow-[0_1px_0_rgb(0_0_0/0.02),0_8px_30px_-12px_rgb(76_29_149/0.15)] backdrop-blur;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-fuchsia-500/20 hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border border-[var(--line)] bg-white text-[var(--ink)] hover:bg-violet-50;
+}
+
+@utility text-gradient {
+  @apply bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-500 bg-clip-text text-transparent;
+}
+
+/* Markdown rendered from the AI assistant */
+.prose-chat {
+  @apply text-[15px] leading-relaxed;
+}
+.prose-chat p { @apply my-2; }
+.prose-chat ul { @apply my-2 list-disc pl-5; }
+.prose-chat ol { @apply my-2 list-decimal pl-5; }
+.prose-chat h1, .prose-chat h2, .prose-chat h3 { @apply mt-4 mb-2 font-bold; }
+.prose-chat code { @apply rounded bg-violet-50 px-1 py-0.5 font-mono text-[13px]; }
+.prose-chat pre { @apply my-3 overflow-x-auto rounded-xl bg-slate-900 p-3 text-slate-100; }
+.prose-chat pre code { @apply bg-transparent p-0 text-slate-100; }
+.prose-chat table { @apply my-3 w-full border-collapse text-sm; }
+.prose-chat th, .prose-chat td { @apply border border-[var(--line)] px-2 py-1 text-left align-top; }
+.prose-chat th { @apply bg-violet-50; }
+.prose-chat a { @apply text-violet-700 underline; }
+
+@media print {
+  .no-print { display: none !important; }
+  .backdrop { display: none; }
 }
